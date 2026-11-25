@@ -15,7 +15,11 @@ export type Movie = {
   poster_path: string | null;
   release_date: string;
   vote_average: number;
+  backdrop_path?: string | null;
+  overview?: string;
 };
+
+export type TrendingWindow = "day" | "week";
 
 async function tmdbFetch<T>(path: string, retries = 2): Promise<T> {
   const key = process.env.TMDB_API_KEY;
@@ -53,8 +57,12 @@ async function tmdbFetch<T>(path: string, retries = 2): Promise<T> {
   return res.json();
 }
 
-export async function getTrendingMovies(): Promise<Movie[]> {
-  const data = await tmdbFetch<{ results: Movie[] }>("/trending/movie/day");
+export async function getTrendingMovies(
+  window: TrendingWindow = "day"
+): Promise<Movie[]> {
+  const data = await tmdbFetch<{ results: Movie[] }>(
+    `/trending/movie/${window}`
+  );
   return data.results;
 }
 

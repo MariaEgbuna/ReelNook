@@ -5,13 +5,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 
+const labelClass = "mb-1 block text-sm font-medium text-soft";
 const inputClass =
-  "w-full rounded-lg border border-line bg-surface px-4 py-2 text-foreground outline-none placeholder:text-muted focus:ring-2 focus:ring-muted";
+  "h-11 w-full rounded-lg border border-line bg-background/60 px-3 text-foreground placeholder:text-muted";
 
 export default function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const isSignUp = mode === "sign-up";
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -50,35 +52,68 @@ export default function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {isSignUp && (
+        <div>
+          <label htmlFor="name" className={labelClass}>
+            Name
+          </label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            autoComplete="name"
+            className={inputClass}
+          />
+        </div>
+      )}
+
+      <div>
+        <label htmlFor="email" className={labelClass}>
+          Email
+        </label>
         <input
-          name="name"
-          type="text"
+          id="email"
+          name="email"
+          type="email"
           required
-          autoComplete="name"
-          placeholder="Name"
+          autoComplete="email"
           className={inputClass}
         />
-      )}
-      <input
-        name="email"
-        type="email"
-        required
-        autoComplete="email"
-        placeholder="Email"
-        className={inputClass}
-      />
-      <input
-        name="password"
-        type="password"
-        required
-        minLength={8}
-        autoComplete={isSignUp ? "new-password" : "current-password"}
-        placeholder={isSignUp ? "Password (at least 8 characters)" : "Password"}
-        className={inputClass}
-      />
+      </div>
+
+      <div>
+        <label htmlFor="password" className={labelClass}>
+          Password
+        </label>
+        <div className="relative">
+          <input
+            id="password"
+            name="password"
+            type={showPassword ? "text" : "password"}
+            required
+            minLength={8}
+            autoComplete={isSignUp ? "new-password" : "current-password"}
+            className={`${inputClass} pr-16`}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((shown) => !shown)}
+            aria-pressed={showPassword}
+            className="absolute top-1/2 right-3 -translate-y-1/2 text-sm text-muted hover:text-foreground"
+          >
+            {showPassword ? "Hide" : "Show"}
+          </button>
+        </div>
+        {isSignUp && (
+          <p className="mt-1 text-xs text-muted">At least 8 characters.</p>
+        )}
+      </div>
 
       {error && (
-        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+        <p
+          role="alert"
+          className="rounded-lg border border-red-400/30 bg-red-400/10 px-3 py-2 text-sm text-red-300"
+        >
           {error}
         </p>
       )}
@@ -86,16 +121,16 @@ export default function AuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-lg bg-accent px-4 py-2 font-semibold text-accent-fg hover:opacity-90 disabled:opacity-60"
+        className="h-11 w-full rounded-lg bg-accent font-semibold text-accent-fg hover:opacity-90 disabled:opacity-60"
       >
         {loading ? "Please wait..." : isSignUp ? "Create account" : "Sign in"}
       </button>
 
-      <p className="text-sm text-muted">
+      <p className="text-center text-sm text-muted">
         {isSignUp ? "Already have an account? " : "New here? "}
         <Link
           href={isSignUp ? "/sign-in" : "/sign-up"}
-          className="underline hover:text-foreground"
+          className="text-soft underline hover:text-foreground"
         >
           {isSignUp ? "Sign in" : "Create an account"}
         </Link>

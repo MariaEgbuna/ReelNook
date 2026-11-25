@@ -6,7 +6,8 @@ import { setWatchStatus } from "@/app/actions/watchlist";
 import type { Movie } from "@/lib/tmdb";
 import type { WatchStatus } from "@/lib/watch-status";
 
-const base = "rounded-lg px-4 py-2 font-semibold transition disabled:opacity-60";
+const base =
+  "rounded-lg px-3 py-1.5 text-sm font-semibold transition disabled:opacity-60 sm:px-4 sm:py-2 sm:text-base";
 const active = "bg-surface-2 text-foreground ring-1 ring-line hover:opacity-80";
 
 export default function WatchlistButton({
@@ -26,7 +27,7 @@ export default function WatchlistButton({
     return (
       <Link
         href="/sign-in"
-        className="inline-block rounded-lg border border-line px-4 py-2 font-semibold text-soft hover:text-foreground"
+        className="inline-block rounded-lg border border-line px-3 py-1.5 text-sm font-semibold text-soft hover:text-foreground sm:px-4 sm:py-2 sm:text-base"
       >
         Sign in to save
       </Link>
@@ -75,7 +76,7 @@ export default function WatchlistButton({
       </div>
 
       {error && (
-        <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">
+        <p role="alert" className="mt-2 text-sm text-red-400">
           {error}
         </p>
       )}

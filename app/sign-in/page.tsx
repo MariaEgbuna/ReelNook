@@ -1,10 +1,13 @@
 import AuthForm from "@/components/AuthForm";
+import AuthShell from "@/components/AuthShell";
 
 export default function SignInPage() {
   return (
-    <main className="mx-auto max-w-md p-6">
-      <h1 className="mb-6 text-2xl font-bold">Sign in</h1>
+    <AuthShell
+      title="Welcome back"
+      subtitle="Sign in to see your watchlist."
+    >
       <AuthForm mode="sign-in" />
-    </main>
+    </AuthShell>
   );
 }
